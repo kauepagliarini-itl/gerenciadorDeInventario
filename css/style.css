@@ -1,0 +1,557 @@
+/* =============================================
+   RESET BÁSICO - Limpa estilos padrão
+   ============================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Orbitron', 'Segoe UI', Arial, sans-serif;
+    background-color: #0a0a0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+}
+
+/* =============================================
+   FUNDO ANIMADO NEON - O impacto visual
+   ============================================= */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 50%, rgba(233, 68, 96, 0.15) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(15, 52, 96, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 50% 80%, rgba(78, 205, 196, 0.1) 0%, transparent 50%);
+    animation: moverNeon 8s ease-in-out infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes moverNeon {
+    0%, 100% {
+        background-position: 0% 0%, 100% 0%, 50% 100%;
+    }
+    50% {
+        background-position: 100% 50%, 0% 100%, 50% 0%;
+    }
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+header {
+    background: linear-gradient(135deg, #0f0f1a 0%, #16213e 50%, #0f3460 100%);
+    padding: 25px 20px;
+    text-align: center;
+    border-bottom: 2px solid #e94560;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Linha neon embaixo do header */
+header::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #e94560, #4ecdc4, #e94560, transparent);
+    animation: linhaNeon 3s linear infinite;
+}
+
+@keyframes linhaNeon {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+}
+
+header h1 {
+    font-size: 30px;
+    color: #e94560;
+    margin-bottom: 15px;
+    text-shadow: 0 0 20px rgba(233, 68, 96, 0.5);
+    letter-spacing: 1px;
+}
+
+nav a {
+    color: #ccc;
+    text-decoration: none;
+    margin: 0 10px;
+    padding: 10px 25px;
+    background-color: rgba(15, 52, 96, 0.6);
+    border: 1px solid rgba(233, 68, 96, 0.3);
+    border-radius: 25px;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+nav a:hover {
+    background-color: #e94560;
+    color: white;
+    box-shadow: 0 0 20px rgba(233, 68, 96, 0.5);
+    border-color: #e94560;
+    transform: translateY(-2px);
+}
+
+/* =============================================
+   HERO - Banner principal da Home
+   ============================================= */
+.hero {
+    text-align: center;
+    padding: 100px 20px 80px;
+    background: linear-gradient(180deg, rgba(10,10,15,0) 0%, rgba(22,33,62,0.3) 50%, rgba(10,10,15,0) 100%);
+    position: relative;
+}
+
+/* Ícone do controle - feito com emoji grande */
+.hero::before {
+    content: '🎮';
+    font-size: 120px;
+    display: block;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: flutuar 3s ease-in-out infinite;
+}
+
+@keyframes flutuar {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-15px); }
+}
+
+.hero h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+    background: linear-gradient(90deg, #e94560, #4ecdc4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 35px;
+    color: #aaa;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.hero a {
+    display: inline-block;
+    padding: 16px 45px;
+    background: linear-gradient(135deg, #e94560, #c23152);
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-size: 18px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(233, 68, 96, 0.4);
+}
+
+.hero a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 30px rgba(233, 68, 96, 0.6);
+}
+
+/* =============================================
+   SEÇÃO FEATURES - Cards da Home
+   ============================================= */
+.features {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+.features h2 {
+    margin-bottom: 40px;
+    font-size: 28px;
+    color: #4ecdc4;
+    text-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+}
+
+.cards-container {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.feature-card {
+    background: rgba(22, 33, 62, 0.7);
+    padding: 35px 25px;
+    border-radius: 15px;
+    width: 260px;
+    border: 1px solid rgba(233, 68, 96, 0.2);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #e94560;
+    box-shadow: 0 10px 30px rgba(233, 68, 96, 0.2);
+}
+
+.feature-card span {
+    font-size: 55px;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.feature-card h3 {
+    color: #e94560;
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.feature-card p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+footer {
+    background: rgba(15, 15, 26, 0.9);
+    text-align: center;
+    padding: 25px;
+    margin-top: 60px;
+    border-top: 1px solid rgba(233, 68, 96, 0.3);
+    color: #888;
+    font-size: 14px;
+}
+
+footer p:first-child {
+    color: #4ecdc4;
+    font-style: italic;
+    margin-bottom: 5px;
+}
+
+/* =============================================
+   PÁGINA INVENTÁRIO
+   ============================================= */
+.inventory-header {
+    text-align: center;
+    padding: 40px 20px;
+    background: rgba(22, 33, 62, 0.5);
+    margin-bottom: 30px;
+}
+
+.inventory-header h2 {
+    color: #4ecdc4;
+    text-shadow: 0 0 15px rgba(78, 205, 196, 0.3);
+}
+
+/* =============================================
+   FILTROS
+   ============================================= */
+.filtros {
+    background: rgba(22, 33, 62, 0.6);
+    padding: 20px;
+    margin: 0 20px 25px;
+    border-radius: 15px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    border: 1px solid rgba(233, 68, 96, 0.2);
+    backdrop-filter: blur(5px);
+}
+
+.filtros input, .filtros select {
+    padding: 12px 15px;
+    border: 1px solid rgba(233, 68, 96, 0.2);
+    border-radius: 25px;
+    background-color: rgba(10, 10, 15, 0.8);
+    color: #e0e0e0;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.filtros input:focus, .filtros select:focus {
+    outline: none;
+    border-color: #e94560;
+    box-shadow: 0 0 10px rgba(233, 68, 96, 0.2);
+}
+
+.filtros input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.filtros input::placeholder {
+    color: #666;
+}
+
+/* =============================================
+   GRID DE CARDS DO INVENTÁRIO
+   ============================================= */
+.cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    padding: 0 20px 30px;
+}
+
+.item-card {
+    background: rgba(22, 33, 62, 0.7);
+    padding: 25px;
+    border-radius: 15px;
+    border: 1px solid rgba(233, 68, 96, 0.2);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.item-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.item-card h3 {
+    color: #e94560;
+    margin-bottom: 12px;
+    font-size: 18px;
+    border-bottom: 1px solid rgba(233, 68, 96, 0.2);
+    padding-bottom: 10px;
+}
+
+.item-card p {
+    margin: 6px 0;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.item-card button {
+    background: linear-gradient(135deg, #e94560, #c23152);
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 100%;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.item-card button:hover {
+    background: linear-gradient(135deg, #ff6b81, #e94560);
+    box-shadow: 0 5px 15px rgba(233, 68, 96, 0.4);
+}
+
+/* =============================================
+   ESTILOS CONDICIONAIS
+   ============================================= */
+
+/* CONDICIONAL 1: Item ESGOTADO */
+.esgotado {
+    opacity: 0.6;
+    background: rgba(30, 30, 30, 0.8);
+    border-color: #555;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Selo "ESGOTADO" no canto */
+.esgotado::before {
+    content: 'ESGOTADO';
+    position: absolute;
+    top: 15px;
+    right: -30px;
+    background: #e94560;
+    color: white;
+    padding: 5px 40px;
+    font-size: 11px;
+    font-weight: bold;
+    transform: rotate(45deg);
+}
+
+/* CONDICIONAL 2: Item LANÇAMENTO */
+.lancamento {
+    border: 2px solid #ffd700;
+    box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+    position: relative;
+}
+
+/* Selo "LANÇAMENTO" no topo */
+.lancamento::before {
+    content: '🌟 LANÇAMENTO';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: linear-gradient(135deg, #00ffea, #ffaa00);
+    color: #0a0a0f;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 9px;
+    font-weight: bold;
+    z-index: 2;
+    
+}
+
+/* =============================================
+   MENSAGEM VAZIA
+   ============================================= */
+.mensagem-vazia {
+    text-align: center;
+    padding: 60px 20px;
+    font-size: 18px;
+    color: #888;
+    grid-column: 1 / -1;
+}
+
+/* =============================================
+   FORMULÁRIO DE CADASTRO
+   ============================================= */
+.form-cadastro {
+    background: rgba(22, 33, 62, 0.7);
+    padding: 30px;
+    margin: 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(233, 68, 96, 0.2);
+    backdrop-filter: blur(5px);
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.form-cadastro h2 {
+    margin-bottom: 25px;
+    color: #4ecdc4;
+    text-align: center;
+    text-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+}
+
+.form-grupo {
+    margin-bottom: 18px;
+}
+
+.form-grupo label {
+    display: block;
+    margin-bottom: 6px;
+    color: #bbb;
+    font-size: 14px;
+}
+
+.form-grupo input[type="text"],
+.form-grupo input[type="number"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid rgba(233, 68, 96, 0.2);
+    border-radius: 25px;
+    background-color: rgba(10, 10, 15, 0.8);
+    color: #e0e0e0;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.form-grupo input:focus {
+    outline: none;
+    border-color: #4ecdc4;
+    box-shadow: 0 0 10px rgba(78, 205, 196, 0.2);
+}
+
+.radio-grupo {
+    display: flex;
+    gap: 30px;
+}
+
+.radio-grupo label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: pointer;
+    color: #ccc;
+}
+
+.form-cadastro button {
+    background: linear-gradient(135deg, #4ecdc4, #44a08d);
+    color: #0a0a0f;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    width: 100%;
+    margin-top: 10px;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.form-cadastro button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(78, 205, 196, 0.3);
+}
+
+/* =============================================
+   MENSAGENS DE ERRO E SUCESSO
+   ============================================= */
+.erro {
+    color: #e94560;
+    font-size: 13px;
+    margin-top: 5px;
+    padding: 8px 15px;
+    background: rgba(233, 68, 96, 0.1);
+    border-radius: 20px;
+    border: 1px solid rgba(233, 68, 96, 0.3);
+}
+
+.sucesso {
+    color: #4ecdc4;
+    text-align: center;
+    margin-top: 15px;
+    font-size: 15px;
+    padding: 10px;
+    background: rgba(78, 205, 196, 0.1);
+    border-radius: 25px;
+    animation: brilhar 1s ease-in-out;
+}
+
+@keyframes brilhar {
+    0% { opacity: 0; transform: scale(0.9); }
+    50% { opacity: 1; transform: scale(1.02); }
+    100% { opacity: 1; transform: scale(1); }
+}
+
+/* =============================================
+   RESPONSIVO - Para celular
+   ============================================= */
+@media (max-width: 768px) {
+    .hero {
+        padding: 60px 15px 40px;
+    }
+    
+    .hero h2 {
+        font-size: 26px;
+    }
+    
+    .hero::before {
+        font-size: 80px;
+    }
+    
+    .filtros {
+        flex-direction: column;
+    }
+    
+    .filtros input {
+        width: 100%;
+    }
+    
+    .cards-grid {
+        grid-template-columns: 1fr;
+    }
+}
